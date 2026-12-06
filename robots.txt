@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yavruvadisi.com/sitemap.xml
