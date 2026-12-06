@@ -219,3 +219,18 @@ init();
     sec.hidden = false;
   } catch (e) { console.warn(e); }
 })();
+
+/* Çerez onayı (KVKK) */
+(() => {
+  let c = null; try { c = localStorage.getItem("yv_consent"); } catch (e) {}
+  if (c) return;
+  const b = document.createElement("div"); b.className = "cookie";
+  b.innerHTML = '<p>Reklamlarımızın etkisini ölçmek için Google çerezlerini kullanmak istiyoruz. <a href="/gizlilik">Ayrıntılar</a></p><div><button data-c="denied">Reddet</button><button data-c="granted" class="ok">Kabul et</button></div>';
+  b.onclick = e => {
+    const v = e.target.dataset && e.target.dataset.c; if (!v) return;
+    try { localStorage.setItem("yv_consent", v); } catch (x) {}
+    if (v === "granted" && window.gtag) gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
+    b.remove();
+  };
+  document.body.appendChild(b);
+})();
