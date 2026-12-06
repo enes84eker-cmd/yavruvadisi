@@ -27,7 +27,8 @@ const age = d => {
   const w = Math.floor((Date.now() - t) / 6048e5);
   return w < 0 ? "" : w < 12 ? `${w} haftalık` : `${Math.floor(w / 4.3)} aylık`;
 };
-const PAW = `<svg class="ph" viewBox="0 0 64 64"><g fill="#D9B79C"><ellipse cx="32" cy="42" rx="13" ry="11"/><circle cx="17" cy="27" r="6"/><circle cx="27" cy="19" r="6"/><circle cx="37" cy="19" r="6"/><circle cx="47" cy="27" r="6"/></g></svg>`;
+const WAI = document.querySelector(".wa-float svg")?.outerHTML || "";
+const PAW = `<svg class="ph" viewBox="0 0 64 64"><g fill="#C9A46A"><ellipse cx="32" cy="42" rx="13" ry="11"/><circle cx="17" cy="27" r="6"/><circle cx="27" cy="19" r="6"/><circle cx="37" cy="19" r="6"/><circle cx="47" cy="27" r="6"/></g></svg>`;
 
 let ALL = [], FILTER = "Tümü";
 const grid = document.getElementById("grid");
@@ -40,7 +41,7 @@ function render() {
   const rank = x => ({ "satışta": 0, "rezerve": 1 }[norm(x.durum)] ?? 2);
   items.sort((a, b) => rank(a) - rank(b));
   if (!items.length) {
-    grid.innerHTML = `<div class="empty"><p><b>${PAGE_IRK ? PAGE_IRK + " yavrularımız" : "Yavrularımız"} çok yakında burada.</b><br>Yeni doğan ve ayrılmaya hazır yavrular için WhatsApp'tan yazın, size önce haber verelim.</p><a class="btn btn-wa" href="${wa(`Merhaba, ${PAGE_IRK || "yavru"} arıyorum. Uygun yavru olunca haber verir misiniz?`)}" target="_blank" rel="noopener">WhatsApp'tan Haber Al</a></div>`;
+    grid.innerHTML = `<div class="empty">${PAW.replace('class="ph"','')}<div><b>${PAGE_IRK ? PAGE_IRK + " yavrularımız" : "Yeni yavrularımız"} çok yakında burada</b><p>Ayrılmaya hazır yavrular eklendiğinde ilk size haber verelim. Aradığınız ırkı, cinsiyeti ve rengi WhatsApp'tan yazmanız yeterli.</p></div><a class="btn btn-wa" href="${wa(`Merhaba, ${PAGE_IRK || "yavru"} arıyorum. Uygun yavru olunca haber verir misiniz?`)}" target="_blank" rel="noopener">${WAI}Haber Ver</a></div>`;
     return;
   }
   grid.innerHTML = items.map((x, i) => {
@@ -53,13 +54,13 @@ function render() {
     return `<article class="card${sold ? " sold-card" : ""}">
       <div class="pic" ${pics[0] ? `style="background-image:url('${esc(pics[0])}');cursor:zoom-in" data-i="${i}"` : ""}>${pics[0] ? "" : PAW}${badge}${pics.length > 1 ? `<span class="more">+${pics.length - 1} foto</span>` : ""}</div>
       <div class="body">
-        <h3>${esc(x.isim || x.irk)}${x.isim ? ` <small style="color:var(--muted);font-weight:700;font-size:.85rem">· ${esc(x.irk)}</small>` : ""}</h3>
+        <h3>${esc(x.isim || x.irk)}${x.isim ? `<small>${esc(x.irk)}</small>` : ""}</h3>
         ${!sold && price(x.fiyat) ? `<div class="price">${price(x.fiyat)}</div>` : ""}
         ${facts ? `<div class="facts">${facts}</div>` : ""}
         ${health ? `<div class="note">${esc(health)}</div>` : ""}
         ${x.not ? `<div class="note">${esc(x.not)}</div>` : ""}
-        ${x.video && /^https?:/.test(x.video) ? `<a class="note" style="color:var(--coral);font-weight:800" href="${esc(x.video)}" target="_blank" rel="noopener">▶ Videosunu izle</a>` : ""}
-        ${sold ? "" : `<a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp'tan Sor</a>`}
+        ${x.video && /^https?:/.test(x.video) ? `<a class="vid" href="${esc(x.video)}" target="_blank" rel="noopener">▶ Videosunu izle</a>` : ""}
+        ${sold ? "" : `<a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">${WAI}WhatsApp'tan Sor</a>`}
       </div></article>`;
   }).join("");
   grid.querySelectorAll(".pic[data-i]").forEach(p => p.onclick = () => openLB(items[+p.dataset.i].foto.split(/[\s,]+/).map(img).filter(Boolean)));
