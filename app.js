@@ -43,8 +43,10 @@ const age = d => {
   return w < 0 ? "" : w < 12 ? `${w} haftalık` : `${Math.floor(w / 4.3)} aylık`;
 };
 const trDate = d => { const t = Date.parse(d); return t ? new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : ""; };
-const status = x => { const d = norm(x.durum); return d.includes("yuva") ? "sold" : d.startsWith("rezerve") ? "res" : "ok"; };
-const STATUS_TXT = { ok: "Satışta", res: "Rezerve", sold: "Yeni yuvasını buldu" };
+const status = x => { const d = norm(x.durum); return d.includes("yuva") ? "sold" : d.startsWith("rezerve") ? "res" : d.startsWith("sipariş") ? "order" : "ok"; };
+const STATUS_TXT = { ok: "Satışta", res: "Rezerve", sold: "Yeni yuvasını buldu", order: "Sipariş üzerine" };
+const PRIO = ["toy poodle", "pomeranian", "maltipoo", "maltese"];
+const bprio = x => { const i = PRIO.findIndex(p => norm(x.irk).startsWith(p)); return i < 0 ? 9 : i; };
 const sexIcon = s => /^e/i.test(s) ? "♂ " : /^d/i.test(s) ? "♀ " : "";
 const link = x => `/yavru?k=${encodeURIComponent(x.kod)}`;
 
@@ -56,12 +58,12 @@ function card(x) {
     <div class="body">
       <h3><a href="${link(x)}">${esc(x.isim ? x.isim : x.irk + " Yavru")}</a>${x.isim ? `<small>${esc(x.irk)}</small>` : ""}</h3>
       ${chips ? `<div class="chips">${chips}</div>` : ""}
-      ${st !== "sold" && price(x.fiyat) ? `<div class="price">${price(x.fiyat)}</div>` : ""}
-      <div class="foot"><a class="btn btn-line" href="${link(x)}">Detayları Gör</a>${st === "sold" ? "" : `<a class="btn btn-wa" href="${wa(`Merhaba, sitenizdeki ${x.irk}${x.isim ? " " + x.isim : ""} yavru hakkında bilgi almak istiyorum.`)}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAI}</a>`}</div>
+      ${st !== "sold" ? (price(x.fiyat) ? `<div class="price">${price(x.fiyat)}</div>` : `<div class="ask">${st === "order" ? "Güncel yavru ve fiyat için yazın" : "Fiyat için mesaj gönderin"}</div>`) : ""}
+      <div class="foot"><a class="btn btn-line" href="${link(x)}">Detayları Gör</a>${st === "sold" ? "" : `<a class="btn btn-wa" href="${wa(st === "order" ? `Merhaba, ${x.irk} yavru arıyorum. Güncel yavrularınız ve fiyat hakkında bilgi alabilir miyim?` : `Merhaba, sitenizdeki ${x.irk}${x.isim ? " " + x.isim : ""} yavru hakkında bilgi almak istiyorum.`)}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAI}</a>`}</div>
     </div></article>`;
 }
 const emptyBox = (t, irk) => `<div class="empty">${PAW.replace('class="ph"', "")}<div><b>${t}</b><p>Yeni yavrular eklendiğinde ilk size haber verelim. Aradığınız ırkı, cinsiyeti ve rengi WhatsApp'tan yazmanız yeterli.</p></div><a class="btn btn-wa" href="${wa(`Merhaba, ${irk || "yavru"} arıyorum. Uygun yavru olunca haber verir misiniz?`)}" target="_blank" rel="noopener">${WAI}Haber Ver</a></div>`;
-const rank = x => ({ ok: 0, res: 1, sold: 2 }[status(x)]);
+const rank = x => ({ ok: 0, res: 1, order: 2, sold: 3 }[status(x)] * 10 + bprio(x));
 
 /* Lightbox */
 const lb = $("#lb"); let LP = [], LI = 0;
@@ -163,16 +165,16 @@ async function init() {
     root.innerHTML = `
       <div class="gal">
         <div class="main" id="gmain" ${P[0] ? `style="background-image:url('${esc(P[0])}')"` : ""}>${P[0] ? "" : `<div style="display:grid;place-items:center;height:100%">${PAW}</div>`}${P.length > 1 ? `<button class="arr p" aria-label="Önceki">‹</button><button class="arr n" aria-label="Sonraki">›</button>` : ""}</div>
-        ${P.length > 1 ? `<div class="thumbs">${P.map((p, i) => `<button class="${i ? "" : "on"}" style="background-image:url('${esc(img(p, 300) || p)}')" data-i="${i}" aria-label="Fotoğraf ${i + 1}"></button>`).join("")}</div>` : ""}
+        ${P[0] ? `<p class="fine" style="margin-top:8px">Fotoğraflar ışık ve arka plan için düzenlenmiştir.</p>` : ""}${P.length > 1 ? `<div class="thumbs">${P.map((p, i) => `<button class="${i ? "" : "on"}" style="background-image:url('${esc(img(p, 300) || p)}')" data-i="${i}" aria-label="Fotoğraf ${i + 1}"></button>`).join("")}</div>` : ""}
       </div>
       <div class="info">
         <span class="badge ${st}" style="position:static;display:inline-block;margin-bottom:12px">${STATUS_TXT[st]}</span>
         <h1>${esc(x.isim || x.irk + " Yavru")}</h1>${x.isim ? `<div class="sub">${esc(x.irk)}</div>` : ""}
         <div class="chips">${[x.cinsiyet && sexIcon(x.cinsiyet) + x.cinsiyet, age(x.dogum), x.renk, x.konum].filter(Boolean).map(c => `<span>${esc(c)}</span>`).join("")}</div>
-        ${st !== "sold" && price(x.fiyat) ? `<div class="price">${price(x.fiyat)}</div>` : ""}
+        ${st !== "sold" ? (price(x.fiyat) ? `<div class="price">${price(x.fiyat)}</div>` : `<div class="ask" style="font-size:16px;margin:4px 0 14px">${st === "order" ? "Güncel yavru ve fiyat için mesaj gönderin" : "Fiyat için mesaj gönderin"}</div>`) : ""}
         ${x.aciklama || x.not ? `<p class="desc">${esc(x.aciklama || x.not)}</p>` : ""}
         <div class="acts">
-          ${st === "sold" ? `<a class="btn btn-main" href="/yavrularimiz">Diğer yavrulara bakın</a>` : `<a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">${WAI}WhatsApp ile Bilgi Al</a>
+          ${st === "sold" ? `<a class="btn btn-main" href="/yavrularimiz">Diğer yavrulara bakın</a>` : `<a class="btn btn-wa" href="${wa(st === "order" ? `Merhaba, ${x.irk} yavru arıyorum. Güncel yavrularınız ve fiyat hakkında bilgi alabilir miyim? (${location.href})` : msg)}" target="_blank" rel="noopener">${WAI}WhatsApp ile Bilgi Al</a>
           <a class="btn btn-line" href="${wa(`Merhaba, ${title} ilanındaki yavruyu görüntülü görüşmeyle görmek istiyorum. (${location.href})`)}" target="_blank" rel="noopener">Görüntülü görüşme iste</a>`}
           ${x.video && /^https?:/.test(x.video) ? `<a class="btn btn-line" href="${esc(x.video)}" target="_blank" rel="noopener">▶ Videosunu izle</a>` : ""}
         </div>
