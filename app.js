@@ -20,11 +20,22 @@ $$("#yr").forEach(e => e.textContent = new Date().getFullYear());
 const burger = $("#burger"), menu = $("#menu");
 if (burger) burger.onclick = () => menu.classList.toggle("open");
 
+/* Google Ads dönüşüm takibi: WhatsApp ve telefon tıklamaları */
+const CONV = { wa: "AW-18618807954/7uEKCOGX2cYdEJLtka5F", tel: "AW-18618807954/spSrCOSX2cYdEJLtka5F" };
+const track = k => { try { window.gtag && gtag("event", "conversion", { send_to: CONV[k], transport_type: "beacon" }); } catch (e) {} };
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  const h = a.getAttribute("href") || "";
+  if (/^tel:/i.test(h)) track("tel");
+  else if (/wa\.me|whatsapp\.com/i.test(h) || a.classList.contains("wa-link")) track("wa");
+}, true);
+
 /* İletişim formları → WhatsApp mesajı */
 $$("form[data-wa]").forEach(f => f.onsubmit = e => {
   e.preventDefault();
   const v = n => (f.elements[n]?.value || "").trim();
   const lines = [f.dataset.wa || "Merhaba, Yavru Vadisi sitesinden yazıyorum.", v("ad") && "Ad Soyad: " + v("ad"), v("tel") && "Telefon: " + v("tel"), v("sehir") && "Şehir/İlçe: " + v("sehir"), v("mesaj")].filter(Boolean);
+  track("wa");
   window.open(wa(lines.join("\n")), "_blank", "noopener");
 });
 
