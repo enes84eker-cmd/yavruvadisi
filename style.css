@@ -46,9 +46,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.9);backdrop
 
 /* Hero */
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:var(--green)}
-.hero .bgimg{position:absolute;inset:0;background:var(--green) center 30%/cover no-repeat;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+.hero .bgimg{position:absolute;inset:0;background:var(--green) 75% 30%/cover no-repeat;transform:scale(1.04);animation:zoom 18s ease-out forwards}
 @keyframes zoom{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,24,.15) 0%,rgba(15,28,24,.35) 45%,rgba(15,28,24,.88) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,28,24,.92) 0%,rgba(15,28,24,.78) 38%,rgba(15,28,24,.25) 72%,rgba(15,28,24,.1) 100%),linear-gradient(180deg,transparent 55%,rgba(15,28,24,.85) 100%)}
+@media(max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(15,28,24,.55) 0%,rgba(15,28,24,.72) 45%,rgba(15,28,24,.92) 100%)}}
 .hero .wrap{position:relative;z-index:1;padding:120px 0 64px}
 .hero h1{font-size:clamp(2.5rem,6.2vw,4.8rem);max-width:820px}
 .hero h1 i{color:var(--gold)}
