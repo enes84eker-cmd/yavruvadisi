@@ -103,10 +103,18 @@ async function loadData() {
 /* Sayfalar */
 async function init() {
   const grid = $("#grid");
-  if (!grid && PAGE !== "detail") return;
+  if (!grid && PAGE !== "detail" && PAGE !== "fiyat") return;
   let ALL = [];
   try { ALL = await loadData(); } catch (e) { console.warn("Yavrular yüklenemedi", e); }
 
+  if (PAGE === "fiyat") {
+    $$("[data-fiyat]").forEach(el => {
+      const n = el.dataset.fiyat, f = ALL.filter(x => norm(x.irk) === norm(n) && status(x) === "ok"), ps = f.map(x => Number(String(x.fiyat).replace(/[^\d]/g, ""))).filter(Boolean);
+      el.textContent = ps.length ? (Math.min(...ps) === Math.max(...ps) ? price(ps[0]) : `${price(Math.min(...ps))} – ${price(Math.max(...ps))}`) : "WhatsApp'tan sorun";
+      const c = $(`[data-adet="${n}"]`); if (c) c.textContent = f.length ? `${f.length} yavru` : "Şu an yok";
+    });
+    return;
+  }
   if (PAGE === "home") {
     let f = ALL.filter(x => /^e/i.test(x.one) && status(x) !== "sold");
     if (f.length < 3) f = f.concat(ALL.filter(x => !f.includes(x) && status(x) !== "sold").sort((a, b) => rank(a) - rank(b)));
