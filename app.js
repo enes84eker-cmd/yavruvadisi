@@ -192,3 +192,19 @@ async function init() {
   }
 }
 init();
+
+/* Daha önce yuvalananlar (tablodaki "Yuvalananlar" sekmesi) */
+(async () => {
+  const sec = $("#homes"); if (!sec) return;
+  try {
+    const t = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=Yuvalananlar&t=${Date.now()}`).then(r => r.text());
+    const j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    const items = j.table.rows.map(r => (r.c || []).map(c => c ? String(c.f ?? c.v ?? "").trim() : "")).filter(r => img(r[0]));
+    if (!items.length) return;
+    const tile = r => `<figure class="home-tile"><div class="ph" style="background-image:url('${esc(img(r[0], 600))}')"></div><figcaption><b>${esc(r[1] || "Yavru Vadisi ailesi")}</b>${r[2] ? `<span>${esc(r[2])}</span>` : ""}${r[3] ? `<q>${esc(r[3])}</q>` : ""}</figcaption></figure>`;
+    const html = items.map(tile).join("");
+    $("#homes-track").innerHTML = html + html;
+    $("#homes-track").style.animationDuration = Math.max(25, items.length * 6) + "s";
+    sec.hidden = false;
+  } catch (e) { console.warn(e); }
+})();

@@ -331,3 +331,53 @@ h2 em{font-style:italic;color:var(--brown2);font-weight:500}
 .card .ask{font-size:14px;font-weight:700;color:var(--brown2)}
 .badge.order{background:#fff;color:var(--brown);border:1px solid var(--line)}
 .stock-note{font-size:13px;color:var(--muted);margin-top:16px;text-align:center}
+
+/* ===== v5: daha net palet + yeni hero ===== */
+:root{--brown:#5A3218;--brown2:#B07A3B;--gold:#C9964F;--cream:#F4E8D6;--cream2:#FBF6EF;--ink:#24160C;--muted:#6B5646;--line:#E6D6BF;--dark:#2E1B0F;--green:#5E7A4A}
+body{background:#FFFDF9}
+h1,h2,h3,h4{color:#3A2110}
+h2 em,.hero h1 em{color:var(--gold)}
+.kicker{color:var(--brown2)}
+header{background:rgba(255,255,255,.97)}
+.topbar{background:var(--dark);font-size:12px;padding:6px 4%}
+.band{background:var(--cream)}
+.card,.breed,.step,.panel,.post,.faq details{border-color:#E9DCC9;box-shadow:0 4px 18px rgba(58,33,16,.07)}
+.card .pic{background-color:#F1E4D2}
+.chips span{background:#FFF8EE}
+.btn-gold{background:var(--gold);color:#2E1B0F}
+.btn-gold:hover{background:#DDAA62;transform:translateY(-1px)}
+.badge.ok{background:var(--green)}
+.trust i,.cline i{background:#F6E7CF;color:var(--brown)}
+.deliver{background:linear-gradient(135deg,#3A2110,#5A3218)}
+footer{background:#1F120A}
+/* yeni hero */
+.hero2{min-height:auto;display:block;background:radial-gradient(900px 500px at 85% 40%,rgba(201,150,79,.28),transparent 60%),linear-gradient(135deg,#2E1B0F 0%,#4A2A14 100%)}
+.hero2:before{display:none}
+.hero2 .wrap{padding:56px 0 96px}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero2 h1{font-size:clamp(30px,3.6vw,46px);max-width:520px}
+.hero2 p{font-size:16.5px;max-width:460px;margin:14px 0 26px;color:#EAD9C2}
+.hero2 .eyebrow{font-size:11.5px;margin-bottom:14px}
+.hpic{position:relative;margin:0;max-width:470px;justify-self:end;width:100%}
+.hpic img{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.hl{position:absolute;background:rgba(255,255,255,.95);color:var(--brown);font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.hl:hover{background:var(--gold);color:#2E1B0F}
+.hl.tl{left:10px;top:44%}.hl.tr{right:10px;top:44%}.hl.bl{left:10px;bottom:10px}.hl.br{right:10px;bottom:10px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;gap:28px}.hero2 .wrap{padding:36px 0 88px}.hpic{justify-self:center;max-width:400px}.hero2 h1{font-size:30px}.hero2 p{font-size:15.5px}}
+/* Yuvalananlar kayan şerit */
+.homes{padding:56px 0 20px;overflow:hidden}
+.homes .sec-head{margin-bottom:20px}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:mq 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.home-tile{margin:0;width:230px;flex:none;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(58,33,16,.07)}
+.home-tile .ph{aspect-ratio:1/1;background:#F1E4D2 center/cover}
+.home-tile figcaption{padding:12px 14px;font-size:13.5px}
+.home-tile b{display:block;color:var(--brown)}
+.home-tile span{color:var(--muted)}
+.home-tile q{display:block;margin-top:6px;color:var(--ink);font-style:italic}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+.hero2{min-height:0!important}
+@media(max-width:860px){.hero2 .wrap{padding:28px 0 84px!important}.hpic{max-width:340px}.hero2 .eyebrow{font-size:10.5px;letter-spacing:.12em;gap:6px 10px}.hero2 .eyebrow span+span:before{margin-right:10px}.hero2 .cta .btn{padding:12px 18px}}
+.hero2{padding:0}
