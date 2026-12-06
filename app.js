@@ -1,5 +1,5 @@
 /* ====== AYARLAR ====== */
-const PHONE = "905458674221";
+const PHONE = "905457371198";
 const SHEET_ID = "1sh02aGS3Md-oSiEFXtNsMyM-b90R2tUuBjF-tvB_6GY"; // "Yavru Vadisi - Yavrular" tablosu
 /* ===================== */
 
