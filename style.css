@@ -392,3 +392,63 @@ section:not(.deliver) .areas span,section:not(.deliver) .areas a{background:#fff
 .cookie button{border:1px solid var(--line);background:#fff;color:var(--dark);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
 .cookie button.ok{background:var(--brown);border-color:var(--brown);color:#fff}
 @media(max-width:560px){.cookie{flex-direction:column;align-items:stretch;bottom:84px}.cookie div{justify-content:flex-end}}
+/* v9: kart sağlık satırı, mobil 2 sütun, ince çerez bandı, anne-baba, haber listesi, ırk testi */
+.card .vhl{font-size:12.5px;font-weight:700;color:#2E7D4F}
+.card .foot .btn-wa{gap:6px}
+.card .foot .btn-wa span{font-weight:800}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .card .pic{aspect-ratio:1/1}
+ .card .body{padding:11px 11px 12px;gap:7px}
+ .card h3{font-size:16px;line-height:1.2}
+ .card h3 small{font-size:11.5px}
+ .chips{gap:4px}.chips span{font-size:11px;padding:2px 7px}
+ .card .vhl{font-size:11px;line-height:1.3}
+ .card .ask{font-size:12px;line-height:1.3}
+ .card .price{font-size:17px}
+ .card .foot{gap:6px}
+ .card .foot .btn{padding:9px 6px;font-size:12.5px;border-radius:10px}
+ .card .foot .btn svg{width:16px;height:16px}
+ .card .foot .lg{display:none}
+ .badge{top:8px;left:8px;font-size:10.5px;padding:3px 8px}
+ .card .count{font-size:10.5px;bottom:7px;right:7px}
+ .card:hover{transform:none}
+ .empty{padding:22px}
+}
+@media(max-width:560px){
+ .cookie{flex-direction:row;align-items:center;left:8px;right:8px;bottom:80px;padding:9px 10px 9px 12px;gap:10px;font-size:12px;border-radius:12px;line-height:1.35}
+ .cookie div{gap:6px}.cookie button{padding:6px 11px;font-size:12px}
+}
+.parents{margin-top:22px}
+.parents[hidden]{display:none}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;max-width:620px}
+.pgrid figure{margin:0}
+.pgrid .ph{aspect-ratio:1/1;border-radius:14px;background:#F1E4D2 center/cover no-repeat}
+.pgrid figcaption{font-weight:700;color:var(--brown);margin-top:6px;font-size:14px}
+.notify{background:linear-gradient(135deg,#3A2110,#603819);color:#F6EADB;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+.notify h2{color:#fff}.notify h2 em{color:#E9C79C}
+.notify p{color:#EBD9C2;margin-top:8px}
+.notify form{display:grid;gap:10px}
+.notify input,.notify select{width:100%;border:0;border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;background:#FFF8EE;color:#2B1A10}
+.notify label.ok{display:flex;gap:8px;font-size:12.5px;color:#EBD9C2;align-items:flex-start}
+.notify label.ok a{color:#E9C79C;text-decoration:underline}
+.notify label.ok input{width:auto;margin-top:3px}
+@media(max-width:800px){.notify{grid-template-columns:1fr;padding:24px}}
+.quiz-cta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;background:#FFF8EE;border:1px solid #E9DCC9;border-radius:16px;padding:16px 20px}
+.quiz-cta b{color:var(--brown);font-size:16px}
+.quiz{max-width:720px;margin:0 auto}
+.quiz .q{background:#fff;border:1px solid #E9DCC9;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 18px rgba(58,33,16,.07)}
+.quiz .q h3{font-size:18px;margin-bottom:12px}
+.quiz .q .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;font-size:13px;font-weight:800;margin-right:8px;font-family:var(--sans)}
+.quiz .opts{display:grid;gap:8px}
+.quiz .opts label{display:flex;gap:10px;align-items:center;border:1px solid #E9DCC9;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;background:#FFFCF7}
+.quiz .opts label:has(input:checked){border-color:var(--brown);background:#FFF1DE}
+.quiz .opts input{accent-color:var(--brown)}
+.qres{display:none;background:linear-gradient(135deg,#3A2110,#603819);color:#F6EADB;border-radius:20px;padding:26px;margin-top:6px}
+.qres.on{display:block}
+.qres h2{color:#fff;margin:6px 0 8px}.qres h2 em{color:#E9C79C}
+.qres .bars{display:grid;gap:8px;margin:16px 0}
+.qres .bar{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.qres .bar i{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+.qres .bar i b{display:block;height:100%;background:#E9C79C;border-radius:6px}
+.qres .acts{display:flex;gap:10px;flex-wrap:wrap}

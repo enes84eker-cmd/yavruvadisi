@@ -59,7 +59,8 @@ const STATUS_TXT = { ok: "Satışta", res: "Rezerve", sold: "Yeni yuvasını bul
 const PRIO = ["toy poodle", "pomeranian", "maltipoo", "maltese"];
 const bprio = x => { const i = PRIO.findIndex(p => norm(x.irk).startsWith(p)); return i < 0 ? 9 : i; };
 const sexIcon = s => /^e/i.test(s) ? "♂ " : /^d/i.test(s) ? "♀ " : "";
-const link = x => `/yavru?k=${encodeURIComponent(x.kod)}`;
+const link = x => `/ilan/${encodeURIComponent(x.kod)}`;
+const health = x => [x.asi && "Aşıları yapıldı", /veteriner/i.test(x.not + " " + x.aciklama) && "Veteriner kontrollü"].filter(Boolean).join(" · ");
 
 function card(x) {
   const p = pics(x, 700), st = status(x);
@@ -69,8 +70,9 @@ function card(x) {
     <div class="body">
       <h3><a href="${link(x)}">${esc(x.isim ? x.isim : x.irk + " Yavru")}</a>${x.isim ? `<small>${esc(x.irk)}</small>` : ""}</h3>
       ${chips ? `<div class="chips">${chips}</div>` : ""}
+      ${health(x) ? `<div class="vhl">✓ ${esc(health(x))}</div>` : ""}
       ${st !== "sold" ? (price(x.fiyat) ? `<div class="price">${price(x.fiyat)}</div>` : `<div class="ask">${st === "order" ? "Güncel yavru ve fiyat için yazın" : "Fiyat için mesaj gönderin"}</div>`) : ""}
-      <div class="foot"><a class="btn btn-line" href="${link(x)}">Detayları Gör</a>${st === "sold" ? "" : `<a class="btn btn-wa" href="${wa(st === "order" ? `Merhaba, ${x.irk} yavru arıyorum. Güncel yavrularınız ve fiyat hakkında bilgi alabilir miyim?` : `Merhaba, sitenizdeki ${x.irk}${x.isim ? " " + x.isim : ""} yavru hakkında bilgi almak istiyorum.`)}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAI}</a>`}</div>
+      <div class="foot"><a class="btn btn-line" href="${link(x)}">Detay<span class="lg">ları Gör</span></a>${st === "sold" ? "" : `<a class="btn btn-wa" href="${wa(st === "order" ? `Merhaba, ${x.irk} yavru arıyorum. Güncel yavrularınız ve fiyat hakkında bilgi alabilir miyim?` : `Merhaba, sitenizdeki ${x.irk}${x.isim ? " " + x.isim : ""} yavru hakkında bilgi almak istiyorum.`)}" target="_blank" rel="noopener" aria-label="WhatsApp ile sor">${WAI}<span>Sor</span></a>`}</div>
     </div></article>`;
 }
 const emptyBox = (t, irk) => `<div class="empty">${PAW.replace('class="ph"', "")}<div><b>${t}</b><p>Yeni yavrular eklendiğinde ilk size haber verelim. Aradığınız ırkı, cinsiyeti ve rengi WhatsApp'tan yazmanız yeterli.</p></div><a class="btn btn-wa" href="${wa(`Merhaba, ${irk || "yavru"} arıyorum. Uygun yavru olunca haber verir misiniz?`)}" target="_blank" rel="noopener">${WAI}Haber Ver</a></div>`;
@@ -95,7 +97,7 @@ async function loadData() {
   const j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
   const cols = j.table.cols.map(c => norm(c.label));
   const ix = n => cols.findIndex(c => c.startsWith(norm(n)));
-  const map = { durum: ix("durum"), irk: ix("ırk"), isim: ix("isim"), cinsiyet: ix("cinsiyet"), dogum: ix("doğum"), renk: ix("renk"), fiyat: ix("fiyat"), foto: ix("fotoğraf"), video: ix("video"), asi: ix("aşı"), cip: ix("mikroçip"), konum: ix("konum"), not: ix("not"), kod: ix("kod"), one: ix("öne"), aciklama: ix("açıklama") };
+  const map = { durum: ix("durum"), irk: ix("ırk"), isim: ix("isim"), cinsiyet: ix("cinsiyet"), dogum: ix("doğum"), renk: ix("renk"), fiyat: ix("fiyat"), foto: ix("fotoğraf"), video: ix("video"), asi: ix("aşı"), cip: ix("mikroçip"), konum: ix("konum"), not: ix("not"), kod: ix("kod"), one: ix("öne"), aciklama: ix("açıklama"), anne: ix("anne"), baba: ix("baba") };
   return j.table.rows.map((row, n) => {
     const o = {};
     for (const k in map) {
@@ -161,7 +163,8 @@ async function init() {
   }
 
   if (PAGE === "detail") {
-    const k = new URLSearchParams(location.search).get("k");
+    const qs = new URLSearchParams(location.search), k = document.body.dataset.kod || qs.get("k");
+    if (!document.body.dataset.kod && k && !qs.get("s")) { location.replace("/ilan/" + encodeURIComponent(k)); return; }
     const x = ALL.find(o => o.kod === k), root = $("#detail");
     if (!x) {
       root.innerHTML = emptyBox("Bu ilan bulunamadı veya yayından kaldırıldı");
@@ -172,7 +175,7 @@ async function init() {
     document.title = `${title} | Yavru Vadisi`;
     $("#crumb-name").textContent = title;
     const P = pics(x, 1400), msg = `Merhaba, sitenizdeki ${title} ilanı hakkında bilgi almak istiyorum. (${location.href})`;
-    const rows = [["Irk", x.irk], ["Cinsiyet", x.cinsiyet], ["Doğum tarihi", trDate(x.dogum)], ["Yaş", age(x.dogum)], ["Renk", x.renk], ["Aşı / uygulama", x.asi], ["Mikroçip", x.cip], ["Bulunduğu yer", x.konum], ["Durum", STATUS_TXT[st]]].filter(r => r[1]);
+    const rows = [["Irk", x.irk], ["Cinsiyet", x.cinsiyet], ["Doğum tarihi", trDate(x.dogum)], ["Yaş", age(x.dogum)], ["Renk", x.renk], ["Aşı / uygulama", x.asi], ["Sağlık", x.not], ["Mikroçip", x.cip], ["Bulunduğu yer", x.konum], ["Durum", STATUS_TXT[st]]].filter(r => r[1]);
     root.innerHTML = `
       <div class="gal">
         <div class="main" id="gmain" ${P[0] ? `style="background-image:url('${esc(P[0])}')"` : ""}>${P[0] ? "" : `<div style="display:grid;place-items:center;height:100%">${PAW}</div>`}${P.length > 1 ? `<button class="arr p" aria-label="Önceki">‹</button><button class="arr n" aria-label="Sonraki">›</button>` : ""}</div>
@@ -190,6 +193,9 @@ async function init() {
           ${x.video && /^https?:/.test(x.video) ? `<a class="btn btn-line" href="${esc(x.video)}" target="_blank" rel="noopener">▶ Videosunu izle</a>` : ""}
         </div>
       </div>`;
+    const PA = [["Annesi", img(x.anne, 900)], ["Babası", img(x.baba, 900)]].filter(r => r[1]);
+    const pb = $("#parents");
+    if (pb) { if (PA.length) { pb.innerHTML = `<h3>Anne ve babası</h3><p class="fine">Yavrunun yetişkinlikte nasıl görüneceğine dair en iyi fikir anne ve babasından gelir.</p><div class="pgrid">${PA.map(r => `<figure><div class="ph" style="background-image:url('${esc(r[1])}')"></div><figcaption>${r[0]}</figcaption></figure>`).join("")}</div>`; pb.hidden = false; } else pb.hidden = true; }
     $("#ptable").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("");
     const f = $("form[data-wa]"); if (f) f.dataset.wa = `Merhaba, ${title} ilanı hakkında bilgi almak istiyorum. (${location.href})`;
     let gi = 0; const main = $("#gmain");
