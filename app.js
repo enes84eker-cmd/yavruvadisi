@@ -172,7 +172,7 @@ async function init() {
       return;
     }
     const st = status(x), title = x.isim ? `${x.isim} – ${x.irk}` : `${x.irk} Yavru`;
-    document.title = `${title} | Yavru Vadisi`;
+    if (!document.body.dataset.kod) document.title = `${title} | Yavru Vadisi`;
     $("#crumb-name").textContent = title;
     const P = pics(x, 1400), msg = `Merhaba, sitenizdeki ${title} ilanı hakkında bilgi almak istiyorum. (${location.href})`;
     const rows = [["Irk", x.irk], ["Cinsiyet", x.cinsiyet], ["Doğum tarihi", trDate(x.dogum)], ["Yaş", age(x.dogum)], ["Renk", x.renk], ["Aşı / uygulama", x.asi], ["Sağlık", x.not], ["Mikroçip", x.cip], ["Bulunduğu yer", x.konum], ["Durum", STATUS_TXT[st]]].filter(r => r[1]);
